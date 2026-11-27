@@ -707,8 +707,7 @@ export const works: Work[] = [
       "プロモーションコード、解約済みサブスクの再開・プラン変更に対応",
       "Docker の非 root・読み取り専用実行、MongoDB のコネクションプール、モバイル対応・アクセシビリティを含む UI 全面改修",
     ],
-    status: "運用中 (Demo)",
-    url: "https://juiceacademydemo.win",
+    status: "運用終了",
     shots: [
       { src: "/images/works/juice.webp", alt: "マイページの支払い方法：カード情報は Stripe で管理し、サーバーには保存しない", width: 1020, height: 601 },
       { src: "/images/works/juice-otp.webp", alt: "2 要素認証のメール：Gmail API でワンタイムの認証コードを送る", width: 900, height: 1155 },
