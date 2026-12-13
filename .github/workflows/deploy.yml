@@ -28,19 +28,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - run: npm test
+
       - name: Build
         run: NODE_ENV=production npm run build
 
       - name: Setup Pages
+        if: github.event_name == 'push'
         uses: actions/configure-pages@v4
         with:
           enablement: true
 
       - name: Upload artifact
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./dist
 
       - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
         id: deployment
         uses: actions/deploy-pages@v4

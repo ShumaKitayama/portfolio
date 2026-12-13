@@ -841,3 +841,36 @@ export const socialLinks = {
   github: "https://github.com/Shumakitayama",
   qiita: "https://qiita.com/Dr_Shinn",
 };
+
+export const profile = {
+  ...personalInfo,
+  image: "/images/avatar.jpg",
+  tagline: "SRE / Backend / 強化学習",
+  current: "NOW @ ZOZO SRE",
+  recommendation: ["徳島に来たら", "Eureka", "もぜひ利用してみてください。"],
+  eureka: "https://www.instagram.com/eureka_tokushimacoworking?igsh=MWVybmJveHp5czFqeQ==",
+  aside: "実は星のカービィシリーズのカービィちゃんも同じ座右の銘なんですよ。とっても嬉しい。まぁそれを知ってから座右の銘にしたんですけどね。",
+  contact: "お気軽にご連絡ください。",
+  links: [
+    ["X", "@2005_helloworld", socialLinks.twitter],
+    ["GitHub", "Shumakitayama", socialLinks.github],
+    ["Qiita", "Dr_Shinn", socialLinks.qiita],
+  ],
+} as const;
+
+export const mdNote = "MD：減衰付き Velocity-Verlet による分子動力学シミュレーション";
+
+// 資料にのみ記載された情報。現行のサイト掲載内容とは区別する。
+export const archive = {
+  image: "/images/profile.jpeg",
+  work: {
+    title: "Report Maker",
+    tech: ["TypeScript", "React", "Go", "Gin", "PostgreSQL", "Docker"],
+    description: "開発中。AI で日報・週報を自動生成・整理するシステムを構築予定。",
+  },
+  instagram: "https://www.instagram.com/kittyan_0411",
+  qiita: "https://qiita.com/baningugozira",
+  youtubeMcpPolicy: { path: "/privacy-policy.html", contact: "ba.ningugozira@gmail.com" },
+} as const;
+export type Profile = typeof profile;
+export type Research = typeof research;
