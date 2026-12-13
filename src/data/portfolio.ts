@@ -308,14 +308,16 @@ export const research = {
   title: "マルチエージェント深層 Q 学習による原子配置の自律的な安定構造の探索",
   lab: "阿南高専 平山研究室・卒業研究",
   status: "研究中",
-  updatedAt: "2026.10.19",
-  latestSummary: "DQN と第一原理計算（xTAPP）がつながり、Si(111) 表面で DQN を学習させられるようになった",
+  updatedAt: "2026.12.13",
+  latestHeading: "最新の進捗：1×1・2×2 から 5×5 DAS（175 原子）まで突破",
+  latestSummary:
+    "Si(111) で 1×1・2×2 の本番探索を完了し、175 原子の 5×5 DAS でゼロ知識 40 評価発見とサイト非固定連続移動の実 xTAPP 緩和まで到達",
   background:
     "表面の原子配置は実験だけでは決まらず、実験と計算の往復を何度も繰り返して決められている。この往復のうち「候補構造を考える」部分を DQN による探索に置き換え、精密測定の前に「このあたりに必ずある」と言えるレベルまで安定構造の候補を絞り込むことを目指している。",
   metrics: [
-    { value: "0.48%", label: "エネルギー誤差", note: "3 次元 4 粒子（正四面体）" },
-    { value: "52", label: "到達ステップ数", note: "MD は約 7,000 ステップ" },
-    { value: "4〜8×", label: "計算の軽量化", note: "Si(111) 候補構造の順位付け" },
+    { value: "40", label: "5×5 DAS 発見評価数", note: "全 924 通り中・ゼロ知識探索（175 原子）" },
+    { value: "4 / 6", label: "サイト非固定 T4 一致", note: "連続移動＋実 xTAPP 緩和（正準比 +0.751 eV）" },
+    { value: "52", label: "LJ 到達ステップ数", note: "3 次元 4 粒子（MD は約 7,000 ステップ）" },
   ],
 
   // 今の構造決定の流れと、DQN で置き換える部分
@@ -327,39 +329,39 @@ export const research = {
   ],
   flowNote: "候補を考える部分を DQN で自動化し、図付きで順位をつけた少数の候補構造リストを出す",
 
-  // 最新の進捗（2026-10-19）
+  // 最新の進捗（2026-12-13）
   latest: [
     {
-      label: "EVALUATOR",
-      title: "DQN と xTAPP をつなぐ評価器が完成",
-      value: "652 秒",
-      valueNote: "N=4・K=2 の全 9 通りの計算時間",
+      label: "5×5 ZERO-KNOWLEDGE",
+      title: "5×5 DAS（175 原子）をゼロ知識で発見",
+      value: "40 評価",
+      valueNote: "全 924 通り中・ユニーク 44 件（Γ 点 −603.821 Ha）",
       items: [
-        "DQN が選んだ積層位置から構造を組み、xTAPP で 1 点計算 → 有望なものだけ構造緩和",
-        "理想的な積層より 300 meV/slab 以上高い配置はそこで打ち切り、9 通り中 7 通りを早期に除外",
-        "配置ごとに結果をキャッシュするので、同じ配置は二度計算しない（再実行時の xTAPP 呼び出しは 0 回）",
+        "12 箇所の T4 候補から 6 個を選ぶ 924 通りについて、文献の正準配置を事前に与えずゼロ知識で DQN × xTAPP 本番探索を実行",
+        "1 回目（30 件）を引き継いだ 2 回目の 40 評価目に正準 5×5-DAS を自力発見（1 件 8.1 分のベンチマーク換算で約 6.0 時間）",
+        "k=2×2×1 精密検証および Γ 点 20 回構造緩和でも、正準配置が 2 位（+1,291 meV）を大きく引き離して最安定であることを実証",
       ],
     },
     {
-      label: "REWARD",
-      title: "報酬のスケールを 4 種類比較",
-      value: "約 30%",
-      valueNote: "上限のある報酬で最良構造に早く到達",
+      label: "5×5 SITE-FREE",
+      title: "サイト非固定の連続移動＋実 xTAPP 検証",
+      value: "+0.751 eV",
+      valueNote: "正準比（初期 +21.95 eV から低下・T4 4/6 一致）",
       items: [
-        "全列挙の結果を表として使えるので、開発中は xTAPP を呼ばずに DQN を学習できる",
-        "20 シードで比較し、clip1・tanh・sign は現行の clip5 より約 30% 早く最良構造に落ち着いた",
-        "clip5 は ε を速く減らすと、20 回中 3 回で 2 番目の構造に固まってしまうことも分かった",
+        "吸着サイトをあらかじめ固定せず、ランダムな初期配置から連続空間の Basin-Hopping 型 DQN（r6）で探索し、6 アダトム中 4/6 が正準 T4 サイトへ一致",
+        "計算クラスタ（32 MPI）での実 xTAPP 20 回緩和により RMSD が 1.299 → 1.202 Å へ縮小し、6 アダトム・6 ダイマー・2 レストアトムの DAS 骨格を自力形成",
+        "サイト固定 1 サイト変異（Rank 2, +1.291 eV）より 0.540 eV 低い準安定構造へ到達し、実 DFT で正準最安定の物理順位も整合",
       ],
     },
     {
-      label: "SUBSTRATE",
-      title: "Si(111)-2×2 アダトム構造を構築",
-      value: "412 meV",
-      valueNote: "T4 サイトが H3 サイトより安定（アダトム 1 個あたり）",
+      label: "1×1 & 2×2 DONE",
+      title: "1×1 積層・2×2 アダトムの本番探索を完了",
+      value: "80.0%",
+      valueNote: "非飽和報酬＋未訪問マスクの定着率（50 シード）",
       items: [
-        "文献をもとに T4 / H3 の 2 種類のアダトム基板（Si 33 個 ＋ H 4 個）を生成し、テストで検証",
-        "両方を構造緩和し、T4 の方が安定という文献どおりの結果を再現",
-        "原子ごとに「動かす / 固定する」を指定できるようにした（ミーティングでの決定事項）",
+        "1×1 本番探索（DQN × xTAPP）は評価表なしで第 2 エピソードに理想積層 AAB を発見し、全 27 通りの模擬検証でも報酬 ±1 制限で 19/20 シード収束",
+        "2×2 は付加 Si の個数（0・1・2 個）をバルク Si 化学ポテンシャル補正付きで比較し、1 個 T4 が最安定（0 個 +820.80 / 2 個 +956.97 meV）と実証",
+        "20 原子固定・5 初期配置からの 2 段階探索（未緩和 SCF → cutoff 10 緩和）でも T4 最安定を確定。log1p 報酬＋未訪問マスクで 2 個配置の定着率を 72% → 80% へ改善",
       ],
     },
   ],
@@ -428,6 +430,7 @@ export const research = {
       "SCF が収束せず振動する問題を修正し、ブリルアンゾーン積分を cosine 展開に移行",
       "cutoff と k 点の収束試験を行い、収束条件を cutoff 10 / k 8×8 に決定",
       "MPI × OpenMP の過剰割り当てを事前に止める仕組み、擬ポテンシャルの SHA-256 管理、単体テストを整備",
+      "5×5 DAS（175 原子）向けに 32 MPI 並列実行と、連続空間 Basin-Hopping 探索 → 実 xTAPP 検証の 2 段階パイプラインを整備",
     ],
     verification: {
       value: "159 / 159",
@@ -435,22 +438,22 @@ export const research = {
       note: "エネルギー差 1 meV 以上の全組（全体では 161 / 165 組）。cutoff 6 / k 6×6 で計算は 4〜8 倍軽い",
     },
     problem: "LJ 版をそのまま移すと評価が約 25 万回必要。1 回 80 秒なら約 230 日かかり、現実的ではない",
-    reward: "r = −clip( (E − E_ref) / 50 meV, −5, 5 ),  γ = 1   → clip1 / tanh / sign と比較中",
+    reward: "r = −clip( (E − E_ref) / 50 meV, −5, 5 ) → 非飽和 log1p 報酬＋未訪問優先マスクで定着率 80.0% へ改善",
     design: [
       "エージェントは各 Si の積層位置（A / B / C）を選ぶだけにして、行動を絞る",
       "xTAPP を呼ぶのはエピソードの最後だけ。同じ配置の結果はキャッシュして再利用",
-      "1×1 は配置を全部列挙できるので、それを正解として「全列挙より少ない評価回数で最良構造に届くか」を確かめる",
+      "1×1（全 27 通り）・2×2（個数／位置）・5×5 DAS（924 通りのゼロ知識探索およびサイト非固定の連続移動）と段階的にスケールを拡大し、実 DFT で物理順位を検証",
     ],
   },
 
   roadmap: [
-    { month: "DONE", text: "DQN と xTAPP をつなぐ評価器を実装し、1×1 の全 9 通りで動作を確認", done: true },
-    { month: "STAGE 1", text: "1×1 で探索する原子を 3 個以上に増やし、全列挙より少ない評価回数で最良構造に届くかを検証", now: true },
-    { month: "STAGE 2", text: "2×2 アダトム構造で、アダトムの位置（T4 / H3）を DQN で探索" },
-    { month: "STAGE 3", text: "アダトムの数も変えて探索し、より大きな表面セルへ広げる（7×7 は計算コストの都合で対象外）" },
+    { month: "DONE", text: "1×1 本番探索（AAB 同定）と 2×2 個数・位置探索（1 個 T4 最安定確定・報酬改善）を完了", done: true },
+    { month: "DONE", text: "5×5 DAS（175 原子）のゼロ知識 40 評価発見と、サイト非固定連続移動の実 xTAPP 緩和検証を完了", done: true },
+    { month: "NEXT", text: "7×7 DAS に向けた第一原理計算の軽量化と、年内での初期結果取得", now: true },
+    { month: "GOAL", text: "実験と計算の往復を短縮する汎用的な表面構造探索ワークフローとして卒業論文へ統合" },
   ],
 
-  tech: ["Python", "PyTorch", "NumPy", "matplotlib", "xTAPP（DFT / PBE）", "MPI / OpenMP"],
+  tech: ["Python", "PyTorch", "NumPy", "matplotlib", "xTAPP（DFT / PBE）", "MPI / OpenMP", "Stillinger-Weber"],
 };
 
 export type Skill = {
@@ -476,7 +479,7 @@ export const skillGroups: SkillGroup[] = [
     channel: "TAG.01",
     label: "言語",
     items: [
-      { name: "Go", level: 5, used: "ドワンゴ・ZOZO・Juice 学園・InterviewHack" },
+      { name: "Go", level: 5, used: "ドワンゴ・ZOZO・GOort・Juice 学園・Discord Bot ほか" },
       { name: "TypeScript", level: 4, used: "サイファー・テック・Towhy・HADAL ほか多数" },
       { name: "Java", level: 4, used: "資格・Spring Boot" },
       { name: "Python", level: 3, used: "サイファー・テック・研究・BuildUp" },
@@ -520,6 +523,7 @@ export const skillGroups: SkillGroup[] = [
         level: 3,
         used: "ZOZO（CloudFormation・Lambda・CodeDeploy・IAM・ALB・Athena など）・サイファー・テック",
       },
+      { name: "Google Cloud（Cloud Run / Firestore）", level: 3, used: "Discord Bot（Cloud Run・Cloud Scheduler・Firestore）" },
       { name: "GitHub Actions", level: 3, used: "ZOZO・HADAL・VideoShare Lab" },
       { name: "Datadog", level: 2, used: "ZOZO（DBM）" },
       { name: "nginx", level: 2, used: "BuildUp" },
@@ -618,6 +622,55 @@ export type Work = {
 };
 
 export const works: Work[] = [
+  {
+    title: "GOort",
+    cover: { title: "GOORT", bg: "#0f172a", fg: "#64748b", pattern: "grid", garment: "jacket" },
+    period: "2026 年 12 月〜",
+    team: "個人開発",
+    tech: ["Go", "TypeScript", "React", "OpenAPI 3.1.1", "Valibot", "GitHub Actions", "OpenTelemetry"],
+    description:
+      "型付きの Go ルート宣言から HTTP API を組み立て、その宣言をもとに契約の差分確認・OpenAPI 3.1.1 や TypeScript SDK の自動生成・変更検証までを一貫して行う Harness-Native フルスタックフレームワーク。コアは標準の http.Handler で外部 Go モジュール依存ゼロ。",
+    highlights: [
+      "Public* / Auth* / Tenant* の型付きルート、厳格な JSON 入力検証、RFC 9457 Problem Details、期限・サイズ・同時実行数制限を標準ライブラリのみで実装",
+      "Application Graph Compiler（AGC）が Go 宣言を静的解析し、操作単位の Snapshot・Semantic Diff・Contract Ratchet（ポリシー照合）で破壊的変更を検知",
+      "OpenAPI 3.1.1 生成・oasdiff による双方向互換性チェック・Valibot 実行時検証付き Fetch TypeScript SDK 生成を自動化",
+      "goort verify（--fast / --full）の統合検証、CI の Contract Gate、AI エージェント向けガイド自動生成と修復ワークフロー（v0.1-P1b-2b）まで実装",
+    ],
+    status: "公開中",
+    repo: "https://github.com/ShumaKitayama/goort",
+  },
+  {
+    title: "discord-daily-quiz-bot",
+    cover: { title: "DAILY QUIZ", bg: "#1c192b", fg: "#8b83b3", pattern: "dots", garment: "knit", print: "small" },
+    period: "2026 年 12 月",
+    team: "個人開発",
+    tech: ["Go", "Cloud Run", "Cloud Scheduler", "Firestore", "Secret Manager", "Discord API"],
+    description:
+      "毎日 JST 12:00 にリセットされ、対象ユーザーに「常識 3 問＋国語・算数/数学 5 問（計 8 問）」の 4 択テストを課し、合格するまで #認証チャンネル 以外の閲覧を制限する Discord Bot。GCP 無料枠（実質 $0/月）で運用できるサーバーレス構成。",
+    highlights: [
+      "320 問の問題バンク（常識 120・国語 100・算数/数学 100）を Firestore で管理し、直近出題履歴（常識 90 問／国数 150 問）を回避して重複を最小化",
+      "Ephemeral UI の 4 択出題、誤答時 15 秒クールダウン＋別問題差し替え、15 分切れ再開、12:00 跨ぎリセット・再入室時のロール自動修復に対応",
+      "Cloud Run HTTP Interactions（Ed25519 署名検証）＋ Cloud Scheduler（OIDC 認証）＋ Secret Manager で常時起動コストを抑えて運用",
+    ],
+    status: "運用中",
+    repo: "https://github.com/ShumaKitayama/discord-daily-quiz-bot",
+  },
+  {
+    title: "discord-post-notifier",
+    cover: { title: "POST NOTIFIER", bg: "#151d1a", fg: "#6e9484", pattern: "stripes", garment: "tee", print: "small" },
+    period: "2026 年 12 月",
+    team: "個人開発",
+    tech: ["Go", "Cloud Run", "Cloud Scheduler", "Firestore", "Secret Manager", "Discord API"],
+    description:
+      "メンバーごとの個人スレッド（公開／非公開）に、予定時刻の投稿リマインダーをカスタムメッセージ付きで通知する Discord Bot。N 日おきの繰り返し予定にも対応し、Go ＋ Cloud Run ＋ Cloud Scheduler ＋ Firestore でサーバーレス運用。",
+    highlights: [
+      "HTTP Interactions（Ed25519 署名検証）と毎分の Cloud Scheduler（OIDC 認証）により、GCP 無料枠で収まる低コスト構成を実現",
+      "Firestore トランザクション（pending → processing）で二重配信を防止し、allowed_mentions を本人のみに限定して誤メンションを防止",
+      "スレッドの公開／非公開切り替え時は旧スレッドをアーカイブして自動移行し、既存の予約は user_id 紐付けでそのまま引き継ぎ",
+    ],
+    status: "公開中",
+    repo: "https://github.com/ShumaKitayama/discord-post-notifier",
+  },
   {
     title: "ResolveBridge",
     cover: { title: "RESOLVE BRIDGE", bg: "#18181b", fg: "#9a9aa1", pattern: "pinstripe", garment: "shirt" },

@@ -201,7 +201,7 @@ function ResearchDetail() {
           <span className="ml-auto mono flow-badge">UPDATE {updatedAt}</span>
         </div>
         <div>
-          <BlockTitle label="PROGRESS" title="最新の進捗：DQN と第一原理計算がつながった" />
+          <BlockTitle label="PROGRESS" title={research.latestHeading} />
           <div className="grid lg:grid-cols-3 gap-3">
             {latest.map((l) => (
               <div key={l.label} className="rounded-[13px] bg-canvas p-5 shadow-[inset_0_0_0_1px_var(--stone)]">
